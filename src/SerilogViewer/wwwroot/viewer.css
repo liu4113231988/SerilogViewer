@@ -1,0 +1,55 @@
+.viewer-controls {
+    position: fixed;
+    z-index: 300;
+    inset-inline-end: 1rem;
+    bottom: 1rem;
+    display: grid;
+    justify-items: end;
+    gap: .5rem;
+    max-width: min(32rem, calc(100vw - 2rem));
+    font: .875rem system-ui, sans-serif;
+}
+
+.viewer-button {
+    display: inline-block;
+    padding: .45rem .85rem;
+    border: 1px solid #1e40af;
+    border-radius: .4rem;
+    background: #1e40af;
+    color: #fff;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.viewer-button:hover { background: #1e3a8a; }
+.viewer-button:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+
+.viewer-error {
+    padding: .75rem 1rem;
+    border: 1px solid #fca5a5;
+    border-radius: .4rem;
+    background: #fef2f2;
+    color: #7f1d1d;
+    overflow-wrap: anywhere;
+}
+
+.viewer-logout-page {
+    min-height: 100vh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    background: #f3f5f9;
+    color: #0f172a;
+    font: 1rem system-ui, sans-serif;
+}
+
+.viewer-logout-page main {
+    padding: 2rem;
+    border-radius: .75rem;
+    background: #fff;
+    box-shadow: 0 .5rem 1.5rem rgb(15 23 42 / 10%);
+}
+
+.viewer-logout-page h1 { margin: 0 0 1.25rem; font-size: 1.25rem; }
+.viewer-logout-page form { display: flex; align-items: center; gap: 1rem; }

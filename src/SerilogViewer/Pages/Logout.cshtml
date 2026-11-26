@@ -1,0 +1,21 @@
+@page
+@model SerilogViewer.Pages.LogoutModel
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>退出登录 · SerilogViewer</title>
+    <link rel="stylesheet" href="/viewer.css"/>
+</head>
+<body class="viewer-logout-page">
+    <main>
+        <h1>退出登录</h1>
+        <form method="post">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="viewer-button">确认退出</button>
+            <a href="/">返回日志</a>
+        </form>
+    </main>
+</body>
+</html>

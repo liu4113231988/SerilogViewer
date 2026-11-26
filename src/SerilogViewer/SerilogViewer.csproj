@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <LangVersion>latest</LangVersion>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <AssemblyAttribute Include="System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverageAttribute"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.13"/>
+        <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.15"/>
+        <PackageReference Include="Serilog.UI" Version="4.0.0"/>
+        <PackageReference Include="Serilog.UI.MsSqlServerProvider" Version="4.0.0"/>
+        <PackageReference Include="Serilog.UI.PostgreSqlProvider" Version="5.0.0"/>
+        <PackageReference Include="Serilog.UI.SqliteProvider" Version="2.0.0"/>
+    </ItemGroup>
+
+</Project>

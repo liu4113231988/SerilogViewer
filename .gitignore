@@ -1,0 +1,18 @@
+# .NET build outputs and IDE settings
+[Bb]in/
+[Oo]bj/
+.vs/
+.idea/
+*.user
+*.suo
+TestResults/
+
+# Environment-specific settings and local log data
+appsettings.*.json
+*.log
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
