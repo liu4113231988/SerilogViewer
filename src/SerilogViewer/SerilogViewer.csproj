@@ -5,6 +5,7 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <LangVersion>latest</LangVersion>
+		<SatelliteResourceLanguages>zh-Hans;es;</SatelliteResourceLanguages>
     </PropertyGroup>
 
     <ItemGroup>
