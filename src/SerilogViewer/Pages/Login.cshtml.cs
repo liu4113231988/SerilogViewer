@@ -14,7 +14,7 @@ public sealed class LoginModel(IConfiguration configuration) : PageModel
     [BindProperty]
     public string? Password { get; set; }
 
-    public string ReturnUrl { get; private set; } = "/logs/";
+    public string ReturnUrl { get; private set; } = string.Empty;
 
     public string? ErrorMessage { get; private set; }
 
@@ -44,9 +44,6 @@ public sealed class LoginModel(IConfiguration configuration) : PageModel
 
     private string NormalizeReturnUrl(string? returnUrl)
     {
-        var prefix = configuration["SerilogUi:RoutePrefix"] ?? "logs";
-        var home = $"/{prefix}/";
-
-        return Url.IsLocalUrl(returnUrl) ? returnUrl : home;
+        return Url.IsLocalUrl(returnUrl) ? returnUrl : Url.Page("/LogViewer")!;
     }
 }

@@ -1,6 +1,6 @@
 # SerilogViewer
 
-轻量的 Serilog 日志查看器。业务应用通过 Serilog Sink 写入日志，SerilogViewer 通过 Serilog.UI 查询、筛选和展示已有日志。
+轻量的 Serilog 日志查看器。业务应用通过 Serilog Sink 写入日志，SerilogViewer 复用 Serilog.UI 数据源查询已有日志，并用中文界面展示查询结果和详情。
 
 ## 本地运行
 
@@ -14,6 +14,8 @@
    ```
 
 5. 打开 [http://localhost:9988/](http://localhost:9988/)，使用配置中的账号登录。查看完毕后，点击日志页的「退出登录」。
+
+默认进入 `/log-viewer`。可按数据源、级别、关键词和时间范围查询，展开日志详情查看异常及附加属性。旧地址 `/logs/` 会跳转到新版。`SerilogUi:RoutePrefix` 用于配置查询 API 和旧地址的前缀。
 
 ## 数据源配置
 

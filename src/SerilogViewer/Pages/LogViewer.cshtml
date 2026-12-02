@@ -1,0 +1,130 @@
+@page "/log-viewer"
+@model SerilogViewer.Pages.LogViewerModel
+@{
+    Layout = null;
+    var apiPath = $"~/{Model.RoutePrefix}/api/";
+}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>日志查看器 · SerilogViewer</title>
+    <link rel="stylesheet" href="@Url.Content("~/log-viewer.css")" />
+    <script src="@Url.Content("~/log-viewer.js")" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="@Url.Page("/LogViewer")"><span class="brand-icon" aria-hidden="true">›_</span>SerilogViewer</a>
+            <form method="post" action="@Url.Page("/Logout")">
+                @Html.AntiForgeryToken()
+                <button class="logout" type="submit">退出登录</button>
+            </form>
+        </div>
+    </header>
+
+    <main id="log-viewer" data-api="@Url.Content(apiPath)" data-login="@Url.Page("/Login")">
+        <div class="page-heading">
+            <h1>日志查看器</h1>
+            <div class="refresh-actions">
+                <select id="refresh-interval" aria-label="自动刷新间隔" disabled>
+                    <option value="0">自动刷新关闭</option>
+                    <option value="5">每 5 秒</option>
+                    <option value="15">每 15 秒</option>
+                    <option value="30">每 30 秒</option>
+                    <option value="60">每 1 分钟</option>
+                    <option value="120">每 2 分钟</option>
+                    <option value="300">每 5 分钟</option>
+                    <option value="900">每 15 分钟</option>
+                </select>
+                <button class="button" id="refresh" type="button" disabled><span class="refresh-icon" aria-hidden="true">↻</span> 刷新</button>
+            </div>
+        </div>
+
+        <form class="filters" id="filters" aria-label="日志筛选">
+            <label>数据源
+                <select name="key" disabled><option value="">正在加载数据源…</option></select>
+            </label>
+            <label class="search">关键词
+                <input name="search" type="search" placeholder="搜索日志消息" />
+            </label>
+            <label>日志级别
+                <select name="level">
+                    <option value="">全部级别</option>
+                    <option value="Verbose">详细</option>
+                    <option value="Debug">调试</option>
+                    <option value="Information">信息</option>
+                    <option value="Warning">警告</option>
+                    <option value="Error">错误</option>
+                    <option value="Fatal">致命</option>
+                </select>
+            </label>
+            <label>开始时间
+                <input type="datetime-local" name="startDate" />
+            </label>
+            <label>结束时间
+                <input type="datetime-local" name="endDate" />
+            </label>
+            <div class="filter-actions">
+                <button class="button button-primary" id="apply-filters" type="submit" disabled>查询</button>
+                <button class="button button-quiet" id="reset-filters" type="button" disabled>清除筛选</button>
+            </div>
+        </form>
+
+        <section class="results" aria-labelledby="results-title">
+            <div class="results-heading">
+                <div class="results-title">
+                    <h2 id="results-title">查询结果</h2>
+                    <span id="result-total" class="result-total" hidden></span>
+                </div>
+                <div class="result-actions">
+                    <label for="sort-on">排序</label>
+                    <select id="sort-on" disabled>
+                        <option value="Timestamp">时间</option>
+                        <option value="Level">级别</option>
+                        <option value="Message">消息</option>
+                    </select>
+                    <button class="button sort-direction" id="sort-by" type="button" aria-label="降序，切换为升序" disabled>↓</button>
+                </div>
+            </div>
+            <div class="table-wrap" id="table-wrap" aria-busy="true" tabindex="0" role="region" aria-label="日志列表">
+                <table>
+                    <thead><tr>
+                        <th scope="col">时间 <button class="timezone" id="timezone" type="button" aria-label="时间以 UTC 显示" aria-pressed="false">本地</button></th>
+                        <th scope="col">级别</th><th scope="col">消息</th><th scope="col">操作</th>
+                    </tr></thead>
+                    <tbody id="log-rows"></tbody>
+                </table>
+                <div class="result-state" id="result-state" role="status">正在加载数据源…</div>
+            </div>
+            <div class="results-footer">
+                <label class="page-size" for="page-size">每页
+                    <select id="page-size" disabled>
+                        <option value="10">10 条</option>
+                        <option value="25" selected>25 条</option>
+                        <option value="50">50 条</option>
+                        <option value="100">100 条</option>
+                    </select>
+                </label>
+                <nav class="pagination" aria-label="日志分页">
+                    <button class="button" id="first-page" type="button" aria-label="第一页" title="第一页" disabled>«</button>
+                    <button class="button" id="previous-page" type="button" aria-label="上一页" title="上一页" disabled>‹</button>
+                    <span id="page-number">—</span>
+                    <button class="button" id="next-page" type="button" aria-label="下一页" title="下一页" disabled>›</button>
+                    <button class="button" id="last-page" type="button" aria-label="最后一页" title="最后一页" disabled>»</button>
+                </nav>
+            </div>
+        </section>
+        <noscript><p class="result-state">请启用 JavaScript 后查看日志。</p></noscript>
+    </main>
+
+    <dialog id="log-detail" aria-labelledby="detail-title">
+        <div class="detail-header">
+            <h2 id="detail-title">日志详情</h2>
+            <form method="dialog"><button class="button close-detail" type="submit" aria-label="关闭日志详情" autofocus>×</button></form>
+        </div>
+        <div class="detail-content" id="detail-content"></div>
+    </dialog>
+</body>
+</html>

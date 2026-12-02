@@ -6,7 +6,6 @@ using Serilog.Ui.PostgreSqlProvider.Extensions;
 using Serilog.Ui.PostgreSqlProvider.Models;
 using Serilog.Ui.SqliteDataProvider.Extensions;
 using Serilog.Ui.Web.Extensions;
-using SerilogViewer.Authentication;
 
 namespace SerilogViewer.Extensions;
 
@@ -39,8 +38,6 @@ internal static class ServiceCollectionExtensions
 
         services.AddSerilogUi(options =>
         {
-            options.AddScopedSyncAuthFilter<CookieAuthenticatedUiFilter>();
-
             IConfigurationSection providers = configuration.GetSection("SerilogUi:Providers");
             var registered = 0;
 
